@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiniela Ultimate 2026 | Torneo Absoluto</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --dorado: #FFD700; --negro: #0a0a0a; --gris: #1a1a1a; --acento: #00d4ff; }
+        
+        /* === FONDO ESTILO TABLERO DE CASINO === */
+        body { 
+            font-family: 'Roboto', sans-serif; 
+            background-color: #050505;
+            background-image: radial-gradient(rgba(255, 215, 0, 0.1) 1px, transparent 1px);
+            background-size: 30px 30px;
+            color: white; text-align: center; margin: 0; padding: 70px 20px 20px 20px; min-height: 100vh; 
+            position: relative;
+            z-index: 1;
+        }
+
+        /* === CINTA DE APUESTAS SUPERIOR (TICKER) === */
+        .ticker-wrap {
+            position: fixed; top: 0; left: 0; width: 100%;
+            background: var(--dorado); color: black;
+            overflow: hidden; white-space: nowrap; padding: 8px 0;
+            font-family: 'Orbitron', sans-serif; font-weight: bold; font-size: 1rem;
+            z-index: 999; box-shadow: 0 2px 15px rgba(255,215,0,0.5);
+        }
+        .ticker {
+            display: inline-block;
+            animation: ticker-anim 25s linear infinite;
+        }
+        .ticker-item { padding: 0 3rem; text-transform: uppercase; }
+        @keyframes ticker-anim {
+            0% { transform: translateX(100vw); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* === DECORACIÓN LATERAL (SOLO PC/TABLET) === */
+        .decor-lateral { display: none; }
+        @media (min-width: 1000px) {
+            .decor-lateral {
+                display: block; position: fixed; top: 50%;
+                font-family: 'Orbitron', sans-serif; font-size: 6rem;
+                color: rgba(255, 215, 0, 0.03); 
+                text-transform: uppercase; white-space: nowrap;
+                pointer-events: none; z-index: -1; font-weight: bold;
+                text-shadow: 0 0 20px rgba(255, 215, 0, 0.05);
+            }
+            .lateral-izq { left: 2%; transform: translateY(-50%) rotate(-90deg); }
+            .lateral-der { right: 2%; transform: translateY(-50%) rotate(90deg); }
+        }
+
+        h1 { font-family: 'Orbitron', sans-serif; color: var(--dorado); text-transform: uppercase; letter-spacing: 4px; font-size: 2.2rem; margin-bottom: 5px; text-shadow: 0 0 15px rgba(255,215,0,0.5); }
+        h2 { font-family: 'Orbitron', sans-serif; color: var(--acento); margin-top: 50px; font-size: 1.5rem; text-shadow: 0 0 10px rgba(0,212,255,0.3); border-bottom: 2px solid #333; padding-bottom: 10px; display: inline-block;}
+        
+        .input-nombre { 
+            display: block; 
+            margin: 0 auto 40px auto; 
+            padding: 15px; font-size: 1.2rem; border-radius: 50px; border: 2px solid var(--dorado); background: #000; color: white; width: 80%; max-width: 400px; text-align: center; position: relative; z-index: 5; 
+        }
+        
+        .duelo-container { background: rgba(26, 26, 26, 0.95); backdrop-filter: blur(5px); border-radius: 20px; padding: 20px; margin: 20px auto; max-width: 450px; border-bottom: 4px solid var(--dorado); box-shadow: 0 5px 25px rgba(0,0,0,0.8); position: relative; z-index: 5; }
+        .titulo-duelo { font-family: 'Orbitron', sans-serif; margin-bottom: 15px; font-size: 1.1rem; color: #ccc; }
+        
+        .nombres-vs { display: flex; justify-content: space-around; align-items: center; }
+        .luchador { display: flex; flex-direction: column; align-items: center; transition: 0.3s; padding: 10px; border-radius: 10px; width: 30%; }
+        
+        .img-perfil { width: 80px; height: 80px; border-radius: 15px; object-fit: cover; border: 3px solid #444; margin-bottom: 8px; transition: 0.3s; background: #222; }
+        
+        .seleccionado .img-perfil { border-color: var(--dorado); box-shadow: 0 0 15px var(--dorado); transform: scale(1.05); }
+        .btn-voto { background: #222; color: white; border: 1px solid #444; padding: 12px; font-family: 'Orbitron', sans-serif; border-radius: 8px; cursor: pointer; width: 45%; font-size: 0.85rem; transition: 0.3s; }
+        .btn-voto.seleccionado { background: var(--dorado) !important; color: #000 !important; font-weight: bold; }
+        
+        /* Ajuste para que los nombres completos quepan en la Triple Amenaza */
+        .triple-btn { width: 31%; font-size: 0.70rem; padding: 10px 2px; white-space: normal; line-height: 1.2; }
+        .luchador-triple-texto { font-size: 0.85rem; text-align: center; line-height: 1.1; margin-top: 5px; }
+
+        .btn-enviar { background: linear-gradient(45deg, #FFD700, #ff8c00); color: black; border: none; padding: 18px 30px; font-size: 1.3rem; font-family: 'Orbitron', sans-serif; border-radius: 50px; cursor: pointer; width: 100%; max-width: 400px; margin-top: 40px; margin-bottom: 40px; font-weight: bold; box-shadow: 0 0 20px rgba(255,215,0,0.4); position: relative; z-index: 5; }
+    </style>
+</head>
+<body>
+
+    <!-- CINTA DEPORTIVA SUPERIOR -->
+    <div class="ticker-wrap">
+        <div class="ticker">
+            <span class="ticker-item">🔥 APUESTAS EN VIVO 🔥</span>
+            <span class="ticker-item">💰 JACKPOT ACUMULADO: INFINITO 💰</span>
+            <span class="ticker-item">🥊 EVENTO PRINCIPAL: TAMAYO VS GIANFRANCO 🥊</span>
+            <span class="ticker-item">⚡ MULTIPLICADOR x10 EN TERCER LUGAR ⚡</span>
+        </div>
+    </div>
+
+    <!-- LETREROS GIGANTES -->
+    <div class="decor-lateral lateral-izq">HIGH STAKES</div>
+    <div class="decor-lateral lateral-der">LIVE BETTING</div>
+
+    <h1>🏆 QUINIELA ULTIMATE 2026 🏆</h1>
+    <p style="font-family: 'Orbitron'; margin-bottom:30px;">EL TORNEO ABSOLUTO</p>
+    
+    <input type="text" id="nombre-votante" class="input-nombre" placeholder="Tu Nombre Aquí">
+
+    <!-- ================= FASE 1: ELIMINATORIAS ================= -->
+    <h2>🔥 FASE 1: ELIMINATORIAS 🔥</h2>
+
+    <div class="duelo-container" id="d1">
+        <div class="titulo-duelo">ENCUENTRO 1</div>
+        <div class="nombres-vs">
+            <div class="luchador" id="cont-d1-r"><img src="rick.jpg" class="img-perfil" id="img-d1-r"><span>Rick</span></div>
+            <div class="luchador" id="cont-d1-a"><img src="harry.jpg" class="img-perfil" id="img-d1-a"><span>Harry</span></div>
+        </div>
+        <div style="display:flex; justify-content:space-between; margin-top:15px;">
+            <button class="btn-voto" id="btn-d1-r" onclick="votarFase1('d1', 'btn-d1-r', 'cont-d1-r', 'img-d1-r', 'Rick', 1)">Votar Rick</button>
+            <button class="btn-voto" id="btn-d1-a" onclick="votarFase1('d1', 'btn-d1-a', 'cont-d1-a', 'img-d1-a', 'Harry', 1)">Votar Harry</button>
+        </div>
+    </div>
+
+    <div class="duelo-container" id="d2">
+        <div class="titulo-duelo">ENCUENTRO 2</div>
+        <div class="nombres-vs">
+            <div class="luchador" id="cont-d2-r"><img src="bambi origen.jpg" class="img-perfil" id="img-d2-r"><span class="luchador-triple-texto">Bambi Origen</span></div>
+            <div class="luchador" id="cont-d2-a"><img src="rodri pp.jpg" class="img-perfil" id="img-d2-a"><span class="luchador-triple-texto">Rodri PP</span></div>
+        </div>
+        <div style="display:flex; justify-content:space-between; margin-top:15px;">
+            <button class="btn-voto" id="btn-d2-r" onclick="votarFase1('d2', 'btn-d2-r', 'cont-d2-r', 'img-d2-r', 'Bambi Origen', 2)">Votar Bambi Origen</button>
+            <button class="btn-voto" id="btn-d2-a" onclick="votarFase1('d2', 'btn-d2-a', 'cont-d2-a', 'img-d2-a', 'Rodri PP', 2)">Votar Rodri PP</button>
+        </div>
+    </div>
+
+    <div class="duelo-container" id="d3">
+        <div class="titulo-duelo">ENCUENTRO 3</div>
+        <div class="nombres-vs">
+            <div class="luchador" id="cont-d3-r"><img src="bambi 2.jpg" class="img-perfil" id="img-d3-r"><span class="luchador-triple-texto">Bambi 2</span></div>
+            <div class="luchador" id="cont-d3-a"><img src="el chino.jpg" class="img-perfil" id="img-d3-a"><span class="luchador-triple-texto">El Chino</span></div>
+        </div>
+        <div style="display:flex; justify-content:space-between; margin-top:15px;">
+            <button class="btn-voto" id="btn-d3-r" onclick="votarFase1('d3', 'btn-d3-r', 'cont-d3-r', 'img-d3-r', 'Bambi 2', 3)">Votar Bambi 2</button>
+            <button class="btn-voto" id="btn-d3-a" onclick="votarFase1('d3', 'btn-d3-a', 'cont-d3-a', 'img-d3-a', 'El Chino', 3)">Votar El Chino</button>
+        </div>
+    </div>
+
+    <!-- ================= FASE 2: TERCER LUGAR ================= -->
+    <h2>🥉 LA TRIPLE AMENAZA (3er LUGAR) 🥉</h2>
+    <p style="font-size:0.9rem; color:#aaa; margin-bottom:20px;">Selecciona al ganador de los 3 finalistas</p>
+
+    <div class="duelo-container" id="fase2" style="border-color: #cd7f32;">
+        <div class="nombres-vs">
+            <div class="luchador" id="cont-t-1"><img src="" class="img-perfil" id="img-t-1"><span class="luchador-triple-texto" id="nom-t-1">?</span></div>
+            <div class="luchador" id="cont-t-2"><img src="" class="img-perfil" id="img-t-2"><span class="luchador-triple-texto" id="nom-t-2">?</span></div>
+            <div class="luchador" id="cont-t-3"><img src="" class="img-perfil" id="img-t-3"><span class="luchador-triple-texto" id="nom-t-3">?</span></div>
+        </div>
+        <div style="display:flex; justify-content:space-between; margin-top:15px;">
+            <button class="btn-voto triple-btn" id="btn-t-1" style="display:none;"></button>
+            <button class="btn-voto triple-btn" id="btn-t-2" style="display:none;"></button>
+            <button class="btn-voto triple-btn" id="btn-t-3" style="display:none;"></button>
+        </div>
+    </div>
+
+    <!-- ================= FASE 3: FINAL ABSOLUTA ================= -->
+    <h2>👑 LA BATALLA ABSOLUTA 👑</h2>
+    <p style="font-size:0.9rem; color:#aaa; margin-bottom:20px;">El duelo por la cima</p>
+
+    <div class="duelo-container" id="fase3" style="border-width: 5px; box-shadow: 0 0 35px rgba(255,215,0,0.4);">
+        <div class="nombres-vs">
+            <div class="luchador" id="cont-f-r"><img src="tamayo.jpg" class="img-perfil"><span>Tamayo</span></div>
+            <span style="font-family:'Orbitron'; color:var(--dorado); font-size:1.5rem; text-shadow: 0 0 10px red;">VS</span>
+            <div class="luchador" id="cont-f-a"><img src="franco.jpg" class="img-perfil"><span>Gianfranco</span></div>
+        </div>
+        <div style="display:flex; justify-content:space-between; margin-top:15px;">
+            <button class="btn-voto" id="btn-f-r" onclick="votarFinal('fase3', 'btn-f-r', 'cont-f-r', 'Tamayo')">Votar Tamayo</button>
+            <button class="btn-voto" id="btn-f-a" onclick="votarFinal('fase3', 'btn-f-a', 'cont-f-a', 'Gianfranco')">Votar Franco</button>
+        </div>
+    </div>
+
+    <button class="btn-enviar" onclick="enviarDatos()">CONFIRMAR MI BRACKET</button>
+
+    <script>
+        let votos = { d1: "", d2: "", d3: "", d_tercero: "", d_final: "" };
+
+        function limpiarRuta() {
+            votos.d_tercero = "";
+            let contenedor = document.getElementById('fase2');
+            let botones = contenedor.getElementsByClassName('btn-voto');
+            let conts = contenedor.getElementsByClassName('luchador');
+            for(let i=0; i<botones.length; i++) botones[i].classList.remove('seleccionado');
+            for(let i=0; i<conts.length; i++) conts[i].classList.remove('seleccionado');
+        }
+
+        function votarFase1(dueloId, btnId, contId, imgId, nombreLuchador, slotTarget) {
+            let duelo = document.getElementById(dueloId);
+            
+            let botones = duelo.getElementsByClassName('btn-voto');
+            for(let i=0; i<botones.length; i++) botones[i].classList.remove('seleccionado');
+            let contenedores = duelo.getElementsByClassName('luchador');
+            for(let i=0; i<contenedores.length; i++) contenedores[i].classList.remove('seleccionado');
+
+            document.getElementById(btnId).classList.add('seleccionado');
+            document.getElementById(contId).classList.add('seleccionado');
+            
+            votos[dueloId] = nombreLuchador;
+            limpiarRuta();
+
+            // Pasa la imagen al siguiente cuadro
+            document.getElementById('img-t-' + slotTarget).src = document.getElementById(imgId).src;
+            
+            // Usamos el nombreLuchador COMPLETO
+            document.getElementById('nom-t-' + slotTarget).innerText = nombreLuchador;
+            
+            let btnTarget = document.getElementById('btn-t-' + slotTarget);
+            btnTarget.innerText = "Votar\n" + nombreLuchador;
+            btnTarget.style.display = "inline-block";
+
+            btnTarget.onclick = function() {
+                votarTercero('fase2', btnTarget.id, 'cont-t-' + slotTarget, nombreLuchador);
+            };
+        }
+
+        function votarTercero(faseId, btnId, contId, nombreLuchador) {
+            let contenedor = document.getElementById(faseId);
+            let botones = contenedor.getElementsByClassName('btn-voto');
+            for(let i=0; i<botones.length; i++) botones[i].classList.remove('seleccionado');
+            let conts = contenedor.getElementsByClassName('luchador');
+            for(let i=0; i<conts.length; i++) conts[i].classList.remove('seleccionado');
+
+            document.getElementById(btnId).classList.add('seleccionado');
+            document.getElementById(contId).classList.add('seleccionado');
+            votos.d_tercero = nombreLuchador;
+        }
+
+        function votarFinal(faseId, btnId, contId, nombreLuchador) {
+            let contenedor = document.getElementById(faseId);
+            let botones = contenedor.getElementsByClassName('btn-voto');
+            for(let i=0; i<botones.length; i++) botones[i].classList.remove('seleccionado');
+            let conts = contenedor.getElementsByClassName('luchador');
+            for(let i=0; i<conts.length; i++) conts[i].classList.remove('seleccionado');
+
+            document.getElementById(btnId).classList.add('seleccionado');
+            document.getElementById(contId).classList.add('seleccionado');
+            votos.d_final = nombreLuchador;
+        }
+
+        function enviarDatos() {
+            let nombre = document.getElementById('nombre-votante').value;
+
+            if (nombre.trim() === "") return alert("¡Hey! Faltó poner tu nombre.");
+            if (votos.d1 === "" || votos.d2 === "" || votos.d3 === "") return alert("Debes seleccionar a los ganadores de la Fase 1.");
+            if (votos.d_tercero === "") return alert("Debes elegir quién gana el Tercer Lugar en la Triple Amenaza.");
+            if (votos.d_final === "") return alert("¡Falta tu voto para la Batalla Absoluta final!");
+
+            const urlAppsScript = "https://script.google.com/macros/s/AKfycbyxDNvo0LVOTXbXiIDJVmecDu4OX3TX0JMPVv2Omw0EVGt9koDm-rs4P7UrXjmp7Cs/exec";
+
+            let formData = new FormData();
+            formData.append("nombre", nombre);
+            formData.append("d1", votos.d1);
+            formData.append("d2", votos.d2);
+            formData.append("d3", votos.d3);
+            formData.append("d_tercero", votos.d_tercero);
+            formData.append("d_final", votos.d_final);
+
+            let btn = document.querySelector('.btn-enviar');
+            btn.innerText = "⏳ REGISTRANDO...";
+            btn.disabled = true;
+
+            fetch(urlAppsScript, { method: "POST", body: formData, mode: "no-cors" })
+            .then(() => {
+                alert("¡Tu quiniela completa ha sido registrada con éxito!");
+                btn.innerText = "✅ BRACKET GUARDADO";
+            }).catch((error) => {
+                alert("Hubo un error al conectar. Inténtalo de nuevo.");
+                btn.innerText = "CONFIRMAR MI BRACKET";
+                btn.disabled = false;
+            });
+        }
+    </script>
+</body>
+</html>
